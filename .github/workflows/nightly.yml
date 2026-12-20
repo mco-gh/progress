@@ -1,0 +1,57 @@
+# Rebuilds data/ from the public sources every night and commits it.
+# data/status.json records each run, so there's a commit every night even when no scores
+# changed, and the page can show when it last checked.
+# mco.dev picks up the new commit with its own nightly workflow (update-progress.yml).
+name: Nightly data update
+
+on:
+  schedule:
+    - cron: '37 9 * * *'   # 09:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Fails if a source has been unreadable for over 3 days. Whatever did work is still
+      # saved below, and the last step then fails the run, so GitHub sends an email.
+      - name: Fetch the data
+        id: fetch
+        continue-on-error: true
+        run: node build/fetch.mjs
+
+      - name: Check the numbers
+        run: node build/test.mjs
+
+      - name: Commit
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Nightly data update"
+          git push
+
+      - name: Report sources that keep failing
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          cat data/status.json
+          echo "::error::The update had a lasting problem. See the 'Fetch the data' step."
+          exit 1

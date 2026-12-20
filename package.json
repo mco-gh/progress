@@ -1,0 +1,9 @@
+{
+  "name": "ai-progress",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node build/fetch.mjs",
+    "test": "node build/test.mjs"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "/progress/",
+  "name": "AI Progress",
+  "short_name": "AI Progress",
+  "description": "How capable the best AI models are, how fast they're improving and which benchmarks still mean something, updated nightly.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#1f5f8b",
+  "categories": ["news", "education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
