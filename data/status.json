@@ -1,30 +1,31 @@
 {
- "checked": "2026-12-24T16:45:42.282Z",
- "changed": "2026-12-24T16:45:42.282Z",
+ "checked": "2026-12-25T14:04:26.719Z",
+ "changed": "2026-12-25T14:04:26.719Z",
  "sources": {
   "epoch": {
    "name": "Epoch AI benchmarks and capabilities index",
-   "good": "2026-12-24T16:45:42.282Z"
+   "good": "2026-12-25T14:04:26.719Z"
   },
   "reviews": {
    "name": "Epoch AI benchmark reviews",
-   "good": "2026-12-24T16:45:42.282Z"
+   "good": "2026-12-24T16:45:42.282Z",
+   "error": "only 0 reviews found; the page may have changed"
   },
   "metr": {
    "name": "METR time horizons",
-   "good": "2026-12-24T16:45:42.282Z"
+   "good": "2026-12-25T14:04:26.719Z"
   },
   "compute": {
    "name": "Epoch AI models database",
-   "good": "2026-12-24T16:45:42.282Z"
+   "good": "2026-12-25T14:04:26.719Z"
   },
   "arena": {
    "name": "Arena leaderboards",
-   "good": "2026-12-24T16:45:42.282Z"
+   "good": "2026-12-25T14:04:26.719Z"
   },
   "prices": {
    "name": "OpenRouter prices",
-   "good": "2026-12-24T16:45:42.282Z"
+   "good": "2026-12-25T14:04:26.719Z"
   }
  }
 }
