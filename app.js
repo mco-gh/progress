@@ -22,6 +22,7 @@ const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, 
 // ───────── Formatting ─────────
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dateTimeFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
 const timeFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
 const day = (d) => dateFmt.format(ms(d));
 const month = (d) => monthFmt.format(ms(d));
@@ -435,7 +436,7 @@ const SOURCE_LINKS = {
 function renderStatus() {
   const list = Object.entries(status.sources), bad = list.filter(([, s]) => s.error).length;
   const late = now - new Date(status.checked) > 2 * DAY;
-  $('#checked-date').textContent = dateFmt.format(new Date(status.checked));
+  $('#checked-date').textContent = dateTimeFmt.format(new Date(status.checked));
   $('#checked-date').dateTime = status.checked;
   $('#updated-note').textContent = late ? 'The nightly check hasn’t run lately.' : bad ? `${bad} of ${list.length} sources couldn’t be read.` : '';
   $('#updated').classList.toggle('warn', late || bad > 0);
