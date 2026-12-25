@@ -62,6 +62,10 @@ const LABS = { Google: 'Google DeepMind', 'Microsoft Research': 'Microsoft', 'Z.
 // Joint releases are listed under the first organization named.
 const lab = (o) => { const first = o.split(',')[0].trim(); return LABS[first] ?? first; };
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9.]/g, '');
+const unescapeHtml = (s) => s.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+// Astro pages embed their data with every value wrapped as [type, value]; type 1 is a list.
+const astroValue = ([type, v]) => type === 1 ? v.map(astroValue)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([key, x]) => [key, astroValue(x)])) : v;
 // A source that suddenly returns far fewer rows is broken, not shrinking.
 const notShrunk = (what, count, before) => need(!before || count >= before * 0.8, `${what}: only ${count} rows, had ${before}`);
 
@@ -148,10 +152,14 @@ const SOURCES = {
     async load() {
       // No data file for these, so read the list embedded in the page.
       const page = await get('https://epoch.ai/benchmarks/reviews');
-      const unescaped = page.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+      const props = page.match(/props="([^"]*&quot;reviews&quot;:[^"]*)"/)?.[1];
+      need(props, 'no list of reviews found; the page may have changed');
+      const list = astroValue([0, JSON.parse(unescapeHtml(props))]).reviews;
+      need(Array.isArray(list), 'the list of reviews is not a list; the page may have changed');
       const reviews = {};
-      for (const [, slug, title, verdict, date] of unescaped.matchAll(/"slug":\[0,"([^"]+)"\],"title":\[0,"([^"]+)"\],"verdict":\[0,"([^"]+)"\],"date":\[3,"(\d{4}-\d\d-\d\d)/g)) {
-        if (['verified', 'flawed', 'not-enough-info'].includes(verdict)) reviews[slug] = { title, verdict, date };
+      for (const { slug, title, verdict, date } of list) {
+        const day = String(date).slice(0, 10);
+        if (slug && title && isDate(day) && ['verified', 'flawed', 'not-enough-info'].includes(verdict)) reviews[slug] = { title, verdict, date: day };
       }
       const count = Object.keys(reviews).length;
       need(count >= 20, `only ${count} reviews found; the page may have changed`);
