@@ -132,8 +132,10 @@ function renderHeadlines() {
     card('Pace of progress', `+${Math.round(speed.past)} in a year`, 'Index points gained by the best model. For scale, GPT-5 scored 20 more than Claude 3.5 Sonnet, released 14 months earlier.'),
     card('Longest task AI can do', longest.minutes > CEILING ? '16+ hours' : duration(longest.minutes),
       `Of skilled human work, half the time.${longest.minutes > CEILING ? ' That’s the most METR can measure.' : ''} Doubling about every ${Math.round(data.doubling.days / 30.44)} months since 2023. Newest model measured: ${month(data.horizons.at(-1).date)}.`),
-    card('Open models trail by', months(open.months), modelName(open.best.name),
-      `, released in ${month(open.best.date)}, matched a score first reached by ${open.first.name} in ${month(open.first.date)}.`),
+    card('Open models trail by', open.best === top ? 'Nothing' : months((now - ms(open.first.date)) / DAY / 30.44), 'The best open model, ', modelName(open.best.name),
+      open.best === top ? ', has the highest score overall.'
+        : open.first === open.best ? `, set a new high when it came out in ${month(open.best.date)}, but has been passed since.`
+        : `, only matches what ${open.first.name} could do in ${month(open.first.date)}. It came out ${months(open.months)} after ${open.first.name}.`),
   );
 }
 
