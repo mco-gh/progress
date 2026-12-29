@@ -133,7 +133,7 @@ function renderHeadlines() {
     card('Longest task AI can do', longest.minutes > CEILING ? '16+ hours' : duration(longest.minutes),
       `Of skilled human work, half the time.${longest.minutes > CEILING ? ' That’s the most METR can measure.' : ''} Doubling about every ${Math.round(data.doubling.days / 30.44)} months since 2023. Newest model measured: ${month(data.horizons.at(-1).date)}.`),
     card('Open models trail by', months(open.months), modelName(open.best.name),
-      ` matched a score first reached by ${open.first.name} in ${month(open.first.date)}.`),
+      `, released in ${month(open.best.date)}, matched a score first reached by ${open.first.name} in ${month(open.first.date)}.`),
   );
 }
 
